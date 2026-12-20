@@ -5,20 +5,19 @@
 
 
 # useful for handling different item types with a single interface
-from itemadapter import ItemAdapter
-import pymysql
+import os
 
 import pymysql
 
 class TaobaoSearchPipeline:
     def __init__(self):
         self.conn = pymysql.connect(
-            host='localhost',
-            port=3306,
-            user='root',
-            password='xiahongzhen0',
-            db='taobao_db',
-            charset='utf8mb4'
+            host=os.environ.get("TAOBAO_DB_HOST", "localhost"),
+            port=int(os.environ.get("TAOBAO_DB_PORT", "3306")),
+            user=os.environ.get("TAOBAO_DB_USER", "root"),
+            password=os.environ.get("TAOBAO_DB_PASSWORD", ""),
+            db=os.environ.get("TAOBAO_DB_NAME", "taobao_db"),
+            charset="utf8mb4"
         )
         self.cursor = self.conn.cursor()
 
