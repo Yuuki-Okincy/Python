@@ -1,3 +1,4 @@
+import os
 import scrapy
 
 
@@ -10,11 +11,16 @@ class Git2Spider(scrapy.Spider):
         # 从登录页面响应中解析出post数据
         token = response.xpath('//input[@name="authenticity_token"]/@value').get()
 
+        login = os.environ.get("GITHUB_LOGIN", "")
+        password = os.environ.get("GITHUB_PASSWORD", "")
+        if not login or not password:
+            self.logger.error("请设置环境变量 GITHUB_LOGIN / GITHUB_PASSWORD")
+            return
         post_data = {'commit':'sign in',
                      'utf-8':'√',
                      'authenticity_token':token,
-                     'login':'3552057096@qq.com',
-                     'password':'xhz20040817',
+                     'login':login,
+                     'password':password,
                      'webauthn-supported':'support',}
         yield scrapy.FormRequest(url='https://github.com/session',
                                  callback=self.after_login,
